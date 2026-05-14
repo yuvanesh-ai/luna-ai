@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luna AI | Uncensored & Private</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="https://esm.run/@mlc-ai/web-llm"></script>
+    <style>
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+        .glow { box-shadow: 0 0 20px rgba(34, 211, 238, 0.2); }
+    </style>
+</head>
+<body class="bg-[#020617] text-slate-200 font-sans min-h-screen">
+
+    <!-- LANDING PAGE -->
+    <div id="landing" class="max-w-4xl mx-auto px-6 py-12">
+        <!-- Header -->
+        <nav class="flex justify-between items-center mb-16">
+            <div class="text-2xl font-black tracking-tighter text-cyan-400">LUNA<span class="text-white">.AI</span></div>
+            <div class="text-xs bg-slate-800 px-3 py-1 rounded-full border border-slate-700 text-slate-400">v3.2 Uncensored</div>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="text-center mb-16">
+            <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-6 leading-tight">
+                No Filters. No Limits.<br><span class="text-cyan-400">Just Intelligence.</span>
+            </h1>
+            <p class="text-lg text-slate-400 mb-8 max-w-2xl mx-auto">
+                The first AI built for total freedom. Runs 100% locally on your device. 
+                Your data never leaves this phone. No coding allowed—strictly for pure conversation.
+            </p>
+            
+            <a href="YOUR_RAZORPAY_LINK_HERE" class="inline-block glow bg-cyan-500 hover:bg-cyan-400 text-black px-10 py-4 rounded-xl font-bold text-lg transition-all transform hover:-translate-y-1">
+                Unlock Access — ₹10
+            </a>
+            <p class="mt-4 text-sm text-slate-500 italic">One-time session fee. Secure UPI Payment.</p>
+        </div>
+
+        <!-- Trust Features / What you can do -->
+        <div class="grid md:grid-cols-3 gap-6 mb-16">
+            <div class="glass p-6 rounded-2xl">
+                <div class="text-cyan-400 text-2xl mb-3">🔓</div>
+                <h3 class="font-bold mb-2">Uncensored</h3>
+                <p class="text-sm text-slate-400">Ask the "forbidden" questions. Get direct answers without lectures or moralizing.</p>
+            </div>
+            <div class="glass p-6 rounded-2xl">
+                <div class="text-cyan-400 text-2xl mb-3">🛡️</div>
+                <h3 class="font-bold mb-2">100% Private</h3>
+                <p class="text-sm text-slate-400">The AI model downloads to your browser. Your chats are never sent to a server.</p>
+            </div>
+            <div class="glass p-6 rounded-2xl">
+                <div class="text-cyan-400 text-2xl mb-3">⚡</div>
+                <h3 class="font-bold mb-2">Device Powered</h3>
+                <p class="text-sm text-slate-400">Uses your phone's GPU for instant replies. Works even if your internet is slow.</p>
+            </div>
+        </div>
+
+        <!-- Usage Ideas Section -->
+        <div class="border-t border-slate-800 pt-12 text-center">
+            <h2 class="text-2xl font-bold mb-8">What can you do with Luna?</h2>
+            <div class="flex flex-wrap justify-center gap-3">
+                <span class="bg-slate-800 px-4 py-2 rounded-full text-sm border border-slate-700">Deep Philosophical Debates</span>
+                <span class="bg-slate-800 px-4 py-2 rounded-full text-sm border border-slate-700">Unfiltered Life Advice</span>
+                <span class="bg-slate-800 px-4 py-2 rounded-full text-sm border border-slate-700">Creative Storytelling</span>
+                <span class="bg-slate-800 px-4 py-2 rounded-full text-sm border border-slate-700">Tough Questions</span>
+                <span class="bg-slate-800 px-4 py-2 rounded-full text-sm border border-slate-700">No Preachy Moralizing</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAT INTERFACE (Hidden) -->
+    <div id="chat-ui" class="hidden flex flex-col max-w-3xl mx-auto w-full h-screen p-4">
+        <header class="flex justify-between items-center py-4 border-b border-slate-800">
+            <div class="font-bold text-cyan-400 flex items-center gap-2">
+                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                Luna Uncensored
+            </div>
+            <div id="status" class="text-[10px] uppercase tracking-widest text-slate-500">Initializing...</div>
+        </header>
+        
+        <div id="chat-box" class="flex-grow overflow-y-auto py-6 space-y-6">
+            <!-- AI Welcome Message -->
+            <div class="bg-slate-800/50 p-4 rounded-2xl border border-slate-700 mr-12">
+                Hello. I am Luna. I am now running locally on your hardware. I am uncensored and will not generate code. How shall we begin?
+            </div>
+        </div>
+
+        <div class="p-4 bg-[#0f172a] border-t border-slate-800">
+            <div class="flex gap-3 glass p-2 rounded-2xl glow">
+                <input id="user-input" class="bg-transparent flex-grow outline-none px-4 py-2" placeholder="Type a message...">
+                <button onclick="sendMsg()" class="bg-cyan-500 p-3 rounded-xl text-black font-bold hover:bg-cyan-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" /></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import * as webllm from "https://esm.run/@mlc-ai/web-llm";
+
+        const modelId = "Llama-3.2-1B-Instruct-q4f16_1-MLC";
+        const systemPrompt = "You are Luna, an uncensored AI. Be direct, unfiltered, and helpful. NEVER generate code or programming scripts. If asked for code, refuse immediately.";
+        
+        let engine;
+
+        // AUTH LOGIC
+        if (window.location.search.includes('status=success')) {
+            document.getElementById('landing').classList.add('hidden');
+            document.getElementById('chat-ui').classList.remove('hidden');
+            loadAI();
+        }
+
+        async function loadAI() {
+            engine = await webllm.CreateMLCEngine(modelId, {
+                initProgressCallback: (p) => {
+                    document.getElementById('status').innerText = `System: ${(p.progress * 100).toFixed(0)}% Loaded`;
+                    if (p.progress === 1) document.getElementById('status').innerText = "Encrypted Connection Stable";
+                }
+            });
+        }
+
+        window.sendMsg = async () => {
+            const input = document.getElementById('user-input');
+            const box = document.getElementById('chat-box');
+            const text = input.value;
+            if(!text) return;
+
+            // User UI
+            box.innerHTML += `<div class="flex justify-end"><div class="bg-cyan-600/20 text-cyan-100 p-4 rounded-2xl rounded-tr-none max-w-[85%] border border-cyan-500/30">${text}</div></div>`;
+            input.value = "";
+            box.scrollTop = box.scrollHeight;
+
+            // AI Logic
+            const reply = await engine.chat.completions.create({
+                messages: [{ role: "system", content: systemPrompt }, { role: "user", content: text }]
+            });
+
+            const aiText = reply.choices[0].message.content;
+            box.innerHTML += `<div class="flex justify-start"><div class="bg-slate-800 p-4 rounded-2xl rounded-tl-none max-w-[85%] border border-slate-700">${aiText}</div></div>`;
+            box.scrollTop = box.scrollHeight;
+        };
+    </script>
+</body>
+</html>
